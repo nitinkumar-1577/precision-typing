@@ -265,6 +265,30 @@ export function HomeScreen({
 
           {/* History Table */}
           <HistoryTable history={history} />
+          <section className="mt-8 space-y-3 rounded-2xl border border-border/50 bg-card/40 p-5">
+  <h2 className="text-lg font-bold text-foreground">
+    About Precision Typing – Free Online Typing Test
+  </h2>
+
+  <p className="text-sm leading-6 text-muted-foreground">
+    Precision Typing is a free online typing test platform designed to
+    help users measure and improve their typing speed and accuracy.
+    Practice with word, keystroke, and paragraph typing tests, check
+    your Words Per Minute (WPM), and track your typing performance.
+  </p>
+
+  <h2 className="text-base font-semibold text-foreground">
+    Features of Precision Typing
+  </h2>
+
+  <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+    <li>Free online typing speed test.</li>
+    <li>Measure typing speed in WPM and accuracy.</li>
+    <li>Word, keystroke, and paragraph practice modes.</li>
+    <li>Customizable typing test duration.</li>
+    <li>Personal best and typing test history.</li>
+  </ul>
+</section>
         </div>
       </div>
     </div>
