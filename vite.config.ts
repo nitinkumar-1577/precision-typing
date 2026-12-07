@@ -24,7 +24,11 @@ export default defineConfig(({ mode }) => ({
         skipWaiting: true,
         cleanupOutdatedCaches: true,
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/api\//],
+     navigateFallbackDenylist: [
+  /^\/api\//,
+  /^\/sitemap\.xml$/,
+  /^\/robots\.txt$/,
+],
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,ogg,woff2}"],
       },
     }),
