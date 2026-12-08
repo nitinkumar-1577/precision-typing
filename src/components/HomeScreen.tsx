@@ -288,7 +288,51 @@ export function HomeScreen({
     <li>Customizable typing test duration.</li>
     <li>Personal best and typing test history.</li>
   </ul>
+</section><section className="mt-6 space-y-4 rounded-2xl border border-border/50 bg-card/40 p-5">
+  <h2 className="text-lg font-bold text-foreground">
+    Online Typing Test – Frequently Asked Questions
+  </h2>
+
+  <div className="space-y-2">
+    <h3 className="font-semibold text-foreground">
+      What is an online typing test?
+    </h3>
+    <p className="text-sm leading-6 text-muted-foreground">
+      An online typing test helps you measure your typing speed and
+      accuracy by typing words, keystrokes, or paragraphs.
+    </p>
+  </div>
+
+  <div className="space-y-2">
+    <h3 className="font-semibold text-foreground">
+      How is typing speed measured?
+    </h3>
+    <p className="text-sm leading-6 text-muted-foreground">
+      Typing speed is commonly measured in Words Per Minute (WPM).
+      Accuracy helps you understand how correctly you type.
+    </p>
+  </div>
+
+  <div className="space-y-2">
+    <h3 className="font-semibold text-foreground">
+      Is Precision Typing free?
+    </h3>
+    <p className="text-sm leading-6 text-muted-foreground">
+      Yes, Precision Typing provides free online typing tests with
+      word, keystroke, and paragraph practice modes.
+    </p>
+  </div>
+
+  <div className="space-y-2">
+    <h3 className="font-semibold text-foreground">
+      Can I choose the typing test duration?
+    </h3>
+    <p className="text-sm leading-6 text-muted-foreground">
+      Yes, you can choose a test duration from 1 to 20 minutes.
+    </p>
+  </div>
 </section>
+          
         </div>
       </div>
     </div>
