@@ -68,6 +68,7 @@ const Index = () => {
         onVolumeChange={setVolume} onProfileChange={setProfile}
         onBackspaceSoundChange={setBackspaceEnabled} onPreviewSound={playPreview}
         onInput={handleInput} onHome={engine.goHome} onSubmit={engine.finishTest}
+        onInput={handleInput} onCursorMove={engine.handleCursorMove} onHome={engine.goHome} onSubmit={engine.finishTest}
         isDark={isDark} onToggleTheme={toggleTheme} personalBest={personalBest}
       />
     );
