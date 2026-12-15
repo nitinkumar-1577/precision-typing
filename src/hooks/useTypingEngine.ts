@@ -13,7 +13,10 @@ export interface TypingEngineReturn {
   setKeystrokeCount: (n: number) => void; setDuration: (d: number) => void;
   setInputMode: (m: InputMode) => void; setSelectedParagraphId: (id: number) => void;
   setCustomParagraph: (t: string) => void; startTest: () => void;
-  handleInput: (value: string, selectionStart?: number) => void; goHome: () => void; finishTest: () => void;
+handleInput: (value: string, selectionStart?: number) => void;
+handleCursorMove: (selectionStart: number) => void;
+goHome: () => void;
+finishTest: () => void;
 }
 
 export function useTypingEngine(): TypingEngineReturn {
@@ -115,7 +118,10 @@ export function useTypingEngine(): TypingEngineReturn {
     if (startTimeRef.current) scheduleStatsUpdate(value, (Date.now() - startTimeRef.current) / 1000);
     if (value.length >= textRef.current.length) finishTest();
   }, [finishTest, isFinished, screen, startTimer, scheduleStatsUpdate]);
-
+const handleCursorMove = useCallback((selectionStart: number) => {
+  if (screen !== "typing" || isFinished) return;
+  setCurrentIndex(Math.max(0, Math.min(selectionStart, textRef.current.length)));
+}, [isFinished, screen]);
   const goHome = useCallback(() => {
     clearTimer(); textRef.current = ""; inputRef.current = ""; startTimeRef.current = null;
     setIsRunning(false); setIsFinished(false); setUserInput(""); setCurrentIndex(0);
@@ -133,6 +139,6 @@ export function useTypingEngine(): TypingEngineReturn {
     selectedParagraphId, customParagraph, setWordCount: (n) => setWordCountState(Math.min(2000, Math.max(0, Math.floor(n) || 0))),
     setKeystrokeCount: (n) => setKeystrokeCountState(Math.min(10000, Math.max(0, Math.floor(n) || 0))),
     setDuration: (n) => setDurationState(Math.max(1, Math.min(20, Math.floor(n) || 1))),
-    setInputMode, setSelectedParagraphId, setCustomParagraph, startTest, handleInput, goHome, finishTest,
+   setInputMode, setSelectedParagraphId, setCustomParagraph, startTest, handleInput, handleCursorMove, goHome, finishTest,
   };
 }
