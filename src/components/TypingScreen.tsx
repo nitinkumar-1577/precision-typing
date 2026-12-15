@@ -22,6 +22,7 @@ interface TypingScreenProps {
   onBackspaceSoundChange: (enabled: boolean) => void;
   onPreviewSound: () => void;
   onInput: (value: string, selectionStart?: number) => void;
+  onCursorMove: (selectionStart: number) => void;
   onHome: () => void;
   onSubmit: () => void;
   isDark: boolean;
@@ -44,7 +45,7 @@ const CharSpan = memo(function CharSpan({
 
 export function TypingScreen({
   text, userInput, currentIndex, timeLeft, wpm, accuracy, isRunning,
-  soundEnabled, onToggleSound, onInput, onHome, onSubmit,
+soundEnabled, onToggleSound, onInput, onCursorMove, onHome, onSubmit,
   isDark, onToggleTheme, personalBest, volume, profile, backspaceEnabled,
   onVolumeChange, onProfileChange, onBackspaceSoundChange, onPreviewSound,
 }: TypingScreenProps) {
@@ -169,6 +170,7 @@ export function TypingScreen({
             ref={textareaRef}
             value={userInput}
             onChange={(e) => onInput(e.target.value, e.target.selectionStart ?? e.target.value.length)}
+            onSelect={(e) => onCursorMove(e.currentTarget.selectionStart)}
             onKeyDown={(e) => { if (e.key === "Tab") e.preventDefault(); }}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
