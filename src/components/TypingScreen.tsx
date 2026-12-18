@@ -31,14 +31,17 @@ interface TypingScreenProps {
 }
 
 const CharSpan = memo(function CharSpan({
-  char, state,
+char, state, highlightErrors,
 }: {
-  char: string; state: "correct" | "incorrect" | "missed" | "pending" | "current";
+char: string;
+state: "correct" | "incorrect" | "missed" | "pending" | "current";
+highlightErrors: boolean;
 }) {
   let className = "text-muted-foreground";
   if (state === "correct") className = "text-success";
-  else if (state === "incorrect" || state === "missed") className = "bg-red-500/20 text-red-500";
-  else if (state === "current") className = "bg-primary/20 text-foreground";
+else if ((state === "incorrect" || state === "missed") && highlightErrors) {
+  className = "bg-red-500/20 text-red-500";
+}  else if (state === "current") className = "bg-primary/20 text-foreground";
 
   return <span className={className}>{char}</span>;
 });
@@ -52,7 +55,7 @@ soundEnabled, onToggleSound, onInput, onCursorMove, onHome, onSubmit,
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const textDisplayRef = useRef<HTMLDivElement>(null);
   const [isFocused, setIsFocused] = useState(true);
-
+const [highlightErrors, setHighlightErrors] = useState(true);
   useEffect(() => { textareaRef.current?.focus(); }, []);
 
   useEffect(() => {
@@ -97,8 +100,12 @@ soundEnabled, onToggleSound, onInput, onCursorMove, onHome, onSubmit,
         state = userInput[index] === char ? "correct" : "incorrect";
       }
     }
-    return <span key={index} data-typing-index={index}><CharSpan char={char} state={state} /></span>;
-  }), [text, userInput, currentIndex]);
+    return <span key={index} data-typing-index={index}><CharSpan
+  char={char}
+  state={state}
+  highlightErrors={highlightErrors}
+/></span>;
+}), [text, userInput, currentIndex, highlightErrors]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -136,6 +143,18 @@ soundEnabled, onToggleSound, onInput, onCursorMove, onHome, onSubmit,
               <button className="mt-2 text-xs text-primary" onClick={onPreviewSound}>Preview sound</button>
             </div>
           </details>
+          <button
+  type="button"
+  onClick={() => setHighlightErrors((prev) => !prev)}
+  aria-pressed={highlightErrors}
+  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+    highlightErrors
+      ? "bg-primary/15 text-primary"
+      : "bg-secondary text-muted-foreground"
+  }`}
+>
+  Highlight: {highlightErrors ? "ON" : "OFF"}
+</button>
           <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
           <button onClick={onHome} className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
             <Home className="h-4 w-4" />
