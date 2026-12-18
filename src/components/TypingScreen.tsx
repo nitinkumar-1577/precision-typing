@@ -109,8 +109,8 @@ const [highlightErrors, setHighlightErrors] = useState(true);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <div className="flex items-center justify-between border-b border-border px-7 py-10 sm:px-6">
-        <div className="flex items-center gap-4 sm:gap-6 text-sm">
+  <div className="flex flex-col items-stretch gap-3 border-b border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-10">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm sm:justify-start sm:gap-6">
           <div className="flex items-center gap-1.5">
             <span className="text-muted-foreground">Time:</span>
             <span className="font-mono font-semibold text-foreground tabular-nums">
@@ -126,7 +126,7 @@ const [highlightErrors, setHighlightErrors] = useState(true);
             <span className="font-mono font-semibold text-foreground tabular-nums">{accuracy}%</span>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+     <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
           <PersonalBestBadge wpm={personalBest} />
           <button onClick={onToggleSound} className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground" title={soundEnabled ? "Mute" : "Unmute"}>
             {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
