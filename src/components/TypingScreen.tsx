@@ -173,7 +173,7 @@ const [highlightErrors, setHighlightErrors] = useState(true);
 
           <div
             ref={textDisplayRef}
-            className="relative mb-4 max-h-[calc(100dvh-18rem)] overflow-y-auto rounded-lg border border-border bg-card p-3 font-mono text-base leading-8 text-justify cursor-text select-none"
+            className="relative mb-4 max-h-[calc(100dvh-18rem)] overflow-y-auto rounded-lg border border-border bg-card p-3 font-mono text-base font-medium leading-8text-justify cursor-text select-none"
             onClick={() => textareaRef.current?.focus()}
           >
             {renderedText}
