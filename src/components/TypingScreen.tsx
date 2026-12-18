@@ -38,7 +38,7 @@ state: "correct" | "incorrect" | "missed" | "pending" | "current";
 highlightErrors: boolean;
 }) {
   let className = "text-muted-foreground";
-  if (state === "correct") className = "text-success";
+if (state === "correct") className = "text-foreground";
 else if ((state === "incorrect" || state === "missed") && highlightErrors) {
   className = "bg-red-500/20 text-red-500";
 }  else if (state === "current") className = "bg-primary/20 text-foreground";
